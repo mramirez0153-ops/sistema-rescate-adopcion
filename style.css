@@ -1,0 +1,325 @@
+/* ==========================================================================
+   DESIGN SYSTEM / UI KIT - SISTEMA DE CONTROL DE RESCATE Y ADOPCIÓN
+   Actividad #5 - Unidad 3 (CSS3 Puro)
+   ========================================================================== */
+
+/* 1. CONFIGURACIÓN DEL DESIGN SYSTEM Y VARIABLES CORPORATIVAS */
+:root {
+    /* Paleta de colores corporativa */
+    --color-primario: #1b6b50;
+    --color-primario-hover: #134e3a;
+    --color-secundario: #2b5b84;
+    --color-secundario-hover: #1e4160;
+
+    /* Colores semánticos / de estado */
+    --color-exito: #198754;
+    --color-exito-bg: #d1e7dd;
+    --color-advertencia: #b45309;
+    --color-advertencia-bg: #fef3c7;
+    --color-peligro: #dc3545;
+    --color-peligro-hover: #b02a37;
+    --color-peligro-bg: #f8d7da;
+
+    /* Neutros y superficies */
+    --color-fondo: #f4f7f6;
+    --color-superficie: #ffffff;
+    --color-texto: #1f2937;
+    --color-texto-suave: #6b7280;
+    --color-borde: #d1d5db;
+
+    /* Tipografía base y dimensiones */
+    --fuente-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radio-borde: 8px;
+    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transicion: all 0.2s ease-in-out;
+}
+
+/* Regla general de modelo de cajas */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-base);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+/* Estructura general de demostración */
+.ui-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.ui-header {
+    background-color: var(--color-primario);
+    color: #ffffff;
+    padding: 2rem 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 4px solid var(--color-secundario);
+}
+
+.ui-header h1 {
+    font-size: 1.85rem;
+    margin-bottom: 0.35rem;
+}
+
+.ui-header p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.ui-section {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: var(--sombra-suave);
+}
+
+.ui-section__title {
+    font-size: 1.3rem;
+    color: var(--color-primario);
+    border-bottom: 2px solid var(--color-fondo);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+/* 2. MUESTRAS DE PALETA DE COLORES */
+.palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.swatch {
+    border-radius: var(--radio-borde);
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+}
+
+.swatch__color {
+    height: 60px;
+}
+
+.swatch__info {
+    padding: 0.6rem;
+    font-size: 0.85rem;
+    background: #ffffff;
+}
+
+/* 3. COMPONENTE: BOTONES (.btn) */
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radio-borde);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transicion);
+}
+
+.btn:focus-visible {
+    outline: 3px solid rgba(43, 91, 132, 0.45);
+    outline-offset: 2px;
+}
+
+.btn--primary {
+    background-color: var(--color-primario);
+    color: #ffffff;
+}
+
+.btn--primary:hover {
+    background-color: var(--color-primario-hover);
+    transform: translateY(-1px);
+}
+
+.btn--secondary {
+    background-color: var(--color-secundario);
+    color: #ffffff;
+}
+
+.btn--secondary:hover {
+    background-color: var(--color-secundario-hover);
+    transform: translateY(-1px);
+}
+
+.btn--danger {
+    background-color: var(--color-peligro);
+    color: #ffffff;
+}
+
+.btn--danger:hover {
+    background-color: var(--color-peligro-hover);
+    transform: translateY(-1px);
+}
+
+/* 4. COMPONENTE: FORMULARIOS (.form-control) */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-texto);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-texto);
+    background-color: #ffffff;
+    border: 1.5px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    transition: var(--transicion);
+}
+
+.form-control:hover {
+    border-color: var(--color-secundario);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3.5px rgba(27, 107, 80, 0.22);
+}
+
+/* 5. COMPONENTE: ALERTAS / BADGES (.badge) */
+.badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.badge--alta {
+    background-color: var(--color-peligro-bg);
+    color: var(--color-peligro);
+    border: 1px solid var(--color-peligro);
+}
+
+.badge--media {
+    background-color: var(--color-advertencia-bg);
+    color: var(--color-advertencia);
+    border: 1px solid var(--color-advertencia);
+}
+
+.badge--baja {
+    background-color: var(--color-exito-bg);
+    color: var(--color-exito);
+    border: 1px solid var(--color-exito);
+}
+
+/* 6. COMPONENTE: TARJETAS (.card) */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.card {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transicion);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card__header {
+    padding: 1rem 1.25rem;
+    background-color: #f9fafb;
+    border-bottom: 1px solid var(--color-borde);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card__code {
+    font-weight: 700;
+    color: var(--color-secundario);
+    font-size: 0.9rem;
+}
+
+.card__body {
+    padding: 1.25rem;
+    flex: 1;
+}
+
+.card__title {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-texto);
+}
+
+.card__text {
+    font-size: 0.92rem;
+    color: var(--color-texto-suave);
+    margin-bottom: 0.75rem;
+}
+
+.card__footer {
+    padding: 0.9rem 1.25rem;
+    background-color: #f9fafb;
+    border-top: 1px solid var(--color-borde);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+/* Adaptabilidad para pantallas pequeñas */
+@media (max-width: 600px) {
+    .ui-header h1 {
+        font-size: 1.45rem;
+    }
+    .btn {
+        width: 100%;
+    }
+}
